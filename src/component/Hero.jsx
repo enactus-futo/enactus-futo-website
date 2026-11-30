@@ -5,8 +5,6 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import Picture1 from "../assets/Enactuss.jpg";
 import Picture2 from "../assets/Enatcus.jpg";
 import Picture3 from "../assets/pics2.jpeg";
-import Picture4 from "../assets/pics4.jpeg";
-import Picture5 from "../assets/pics5.jpeg";
 import logo from "../assets/logo.png";
 
 const heroSlides = [Picture1, Picture2, Picture3];
@@ -16,10 +14,6 @@ const Hero = ({
   headline,
   highlight,
   subtext,
-  primaryLink,
-  primaryLabel,
-  secondaryLink,
-  secondaryLabel,
 }) => {
   const [current, setCurrent] = useState(0);
   const [prev, setPrev] = useState(null);
