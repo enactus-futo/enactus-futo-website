@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import SEO from "../component/SEO.jsx";
 import Executives from "../assets/gallery/executives.webp";
@@ -86,18 +86,18 @@ const Gallery = () => {
     (image) => image.id === selectedImage?.id,
   );
 
-  const showPrevious = () => {
+  const showPrevious = useCallback(() => {
     const previousIndex =
       (selectedIndex - 1 + filteredImages.length) % filteredImages.length;
 
     setSelectedImage(filteredImages[previousIndex]);
-  };
+  }, [selectedIndex, filteredImages]);
 
-  const showNext = () => {
+  const showNext = useCallback(() => {
     const nextIndex = (selectedIndex + 1) % filteredImages.length;
 
     setSelectedImage(filteredImages[nextIndex]);
-  };
+  }, [selectedIndex, filteredImages]);
 
   useEffect(() => {
     if (!selectedImage) return;
@@ -115,7 +115,7 @@ const Gallery = () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [selectedImage, selectedIndex, filteredImages]);
+  }, [selectedImage, showNext, showPrevious]);
 
   return (
     <>

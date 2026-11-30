@@ -92,7 +92,7 @@ const Footer = () => {
                   aria-label={label}
                   className="w-10 h-10 rounded-full border-2 border-[#d9cfc0] flex items-center justify-center text-gray-500 hover:border-[#F5A623] hover:text-[#F5A623] transition-all duration-200"
                 >
-                  <Icon size={16} md:size={30} />
+                  <Icon size={16} className="md:w-[30px] md:h-[30px]" />
                 </a>
               ))}
             </div>

@@ -36,23 +36,25 @@ const Header = () => {
 
   // Close everything on route change
   useEffect(() => {
-    setMenuOpen(false);
-    setOpenDropdown(null);
-    setOpenMobileGroup(null);
-  }, [location.pathname]);
-
-  // Scroll: switch header style + close mobile menu
-  useEffect(() => {
     let lastY = window.scrollY;
-    setScrolled(lastY > 20);
+
     const onScroll = () => {
       const y = window.scrollY;
+
       setScrolled(y > 20);
-      if (y !== lastY) setMenuOpen(false);
+
+      if (y !== lastY) {
+        setMenuOpen(false);
+      }
+
       lastY = y;
     };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Close desktop dropdown when clicking outside

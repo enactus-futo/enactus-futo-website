@@ -1,5 +1,5 @@
 import React from "react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import Picture1 from "../assets/Enactuss.jpg";
@@ -9,12 +9,7 @@ import logo from "../assets/logo.png";
 
 const heroSlides = [Picture1, Picture2, Picture3];
 
-const Hero = ({
-  tag,
-  headline,
-  highlight,
-  subtext,
-}) => {
+const Hero = ({ tag, headline, highlight, subtext }) => {
   const [current, setCurrent] = useState(0);
   const [prev, setPrev] = useState(null);
   const [direction, setDirection] = useState("next"); // "next" | "prev"
@@ -50,7 +45,10 @@ const Hero = ({
     }, 900);
   };
 
-  const goNext = () => goTo((current + 1) % heroSlides.length, "next");
+  const goNext = useCallback(
+    () => goTo((current + 1) % heroSlides.length, "next"),
+    [goNext],
+  );
   const goPrev = () =>
     goTo((current - 1 + heroSlides.length) % heroSlides.length, "prev");
 

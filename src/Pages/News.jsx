@@ -1,5 +1,4 @@
 
-import React from "react";
 import { ArrowUpRight, Play } from "lucide-react";
 import SEO from "../component/SEO.jsx";
 import image from "../assets/Achievements/ESW.jpg"
@@ -147,7 +146,7 @@ const NewsAndMedia = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              {pressFeatures.map((article, index) => (
+              {pressFeatures.map((article) => (
                 <article
                   key={article.publication}
                   className="flex flex-col border border-[#E1E5DC] bg-white p-6 transition-colors duration-200 hover:border-[#A47732] sm:p-8"
