@@ -1,4 +1,3 @@
-import React from "react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
@@ -33,30 +32,36 @@ const Hero = ({ tag, headline, highlight, subtext }) => {
     });
   }, []);
 
-  const goTo = (index, dir = "next") => {
-    if (animating || index === current) return;
-    setDirection(dir);
-    setPrev(current);
-    setAnimating(true);
-    setCurrent(index);
-    setTimeout(() => {
-      setPrev(null);
-      setAnimating(false);
-    }, 900);
-  };
+  const goTo = useCallback(
+    (index, dir = "next") => {
+      if (animating || index === current) return;
 
-  const goNext = useCallback(
-    () => goTo((current + 1) % heroSlides.length, "next"),
-    [goNext],
+      setDirection(dir);
+      setPrev(current);
+      setAnimating(true);
+      setCurrent(index);
+
+      setTimeout(() => {
+        setPrev(null);
+        setAnimating(false);
+      }, 900);
+    },
+    [animating, current],
   );
-  const goPrev = () =>
-    goTo((current - 1 + heroSlides.length) % heroSlides.length, "prev");
 
+  const goNext = useCallback(() => {
+    goTo((current + 1) % heroSlides.length, "next");
+  }, [current, goTo]);
+
+  const goPrev = useCallback(() => {
+    goTo((current - 1 + heroSlides.length) % heroSlides.length, "prev");
+  }, [current, goTo]);
   // Auto-advance
   useEffect(() => {
     timerRef.current = setInterval(goNext, 5000);
+
     return () => clearInterval(timerRef.current);
-  }, [current, animating]);
+  }, [goNext]);
 
   return (
     <>
