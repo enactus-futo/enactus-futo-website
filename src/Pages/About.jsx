@@ -1,48 +1,43 @@
-import React, { useState, useEffect } from "react";
+
+import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Trophy,
+  Medal,
+  Award,
+} from "lucide-react";
 
-import Picture1 from "../assets/gallery/pics8.jpeg";
-import { Trophy, Medal, Award } from "lucide-react";
-
+import Picture1 from "../assets/Enactuss.jpg";
 import Icon from "../assets/MissionIcon.png";
 import LazyImage from "../component/LazyImage";
-
-import { Frown } from "lucide-react";
-import Hero from "../component/Hero";
 import SEO from "../component/SEO.jsx";
 
-
 const About = () => {
-  // core values data
   const coreValues = [
     {
       id: 1,
       title: "Integrity",
       desc: "Acting with honesty and transparency in all our endeavors",
-      number: 1,
-      pos: "left",
+      number: "01",
     },
     {
       id: 2,
       title: "Passion",
       desc: "Driven by our commitment to making a meaningful difference",
-      number: 2,
-      pos: "right",
+      number: "02",
     },
     {
       id: 3,
       title: "Innovation",
       desc: "Creating unique solutions to complex social challenges",
-      number: 3,
-      pos: "left",
+      number: "03",
     },
     {
       id: 4,
       title: "Collaboration",
       desc: "Working together to achieve greater impact",
-      number: 4,
-      pos: "right",
+      number: "04",
     },
   ];
 
@@ -52,26 +47,34 @@ const About = () => {
       title: "2nd Runner Up National Finale 2025",
       subtitle: "Competed at the Enactus Nigeria National Competition",
       icon: Medal,
-      color: "text-yellow-500",
-      bg: " bg-yellow-100",
     },
     {
       id: 2,
       title: "Schneider Champions 2024",
       subtitle: "Recognized for outstanding first-year performance",
       icon: Trophy,
-      color: "text-yellow-500",
-      bg: "bg-yellow-100",
     },
     {
       id: 3,
-      title: " Action with Africa  Award",
+      title: "Action with Africa Award",
       subtitle: "Awarded for community development excellence",
       icon: Award,
-      color: "text-yellow-500",
-      bg: "bg-yellow-100",
     },
   ];
+
+  const aboutCards = [
+    {
+      title: "Our Mission",
+      content:
+        "To enable progress through entrepreneurial action by empowering students to create community impact that improves quality of life and standard of living for people in need.\n\nWe develop the next generation of entrepreneurial leaders and social innovators through action-based learning and real-world project experience.",
+    },
+    {
+      title: "Our Vision",
+      content:
+        "A world where students harness the power of entrepreneurial action to transform lives and shape a better, more sustainable future.\n\nThrough our projects and initiatives, we strive to create lasting positive change in FUTO and contribute to the global Enactus movement's impact.",
+    },
+  ];
+
   return (
     <>
       <SEO
@@ -79,195 +82,336 @@ const About = () => {
         description="Learn about Enactus FUTO — our mission, vision, core values, and the story behind our student-led social impact organization at FUTO."
         url="https://enactusfuto.org/about"
       />
-      <div className="w-full bg-gray-100">
-        {/* hero section */}
-        <section
-          className="relative w-full overflow-hidden"
-          style={{ height: "100dvh" }}
-        >
-          <Hero
-            tag="Who We Are"
-            headline="Driven by Purpose"
-            highlight="Powered by People"
-            subtext="Enactus FUTO is part of a global network of students and leaders using entrepreneurial action to transform lives."
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
+
+      <main className="bg-[#FBF6EA] text-[#211D17]">
+
+        {/* HERO BANNER */}
+        <section className="relative h-[250px] sm:h-[300px] overflow-hidden">
+
+          <img
+            src={Picture1}
+            alt="Enactus FUTO community"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-        </section>
 
-        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {[
-            {
-              title: "Our Mission",
-              content:
-                "To enable progress through entrepreneurial action by empowering students to create community impact that improves quality of life and standard of living for people in need.\n\nWe develop the next generation of entrepreneurial leaders and social innovators through action-based learning and real-world project experience.",
-              accent: "#F5A623",
-            },
-            {
-              title: "Our Vision",
-              content:
-                "A world where students harness the power of entrepreneurial action to transform lives and shape a better, more sustainable future.\n\nThrough our projects and initiatives, we strive to create lasting positive change in FUTO and contribute to the global Enactus movement's impact.",
+          <div className="absolute inset-0 bg-black/65" />
 
-              accent: "#1B1464",
-            },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 text-center shadow-sm hover:shadow-md transition-shadow duration-300"
-            >
-              {/* Icon */}
-              <div className="flex justify-center mb-5">
-                <div className="w-12 h-12 md:w-20 md:h-20 bg-[#F5A623]/10 rounded-full flex items-center justify-center">
-                  <img src={Icon} alt="" className="w-6 h-6 object-contain " />
-                </div>
-              </div>
+          <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 h-full flex flex-col justify-end pb-10">
 
-              {/* Title */}
-              <h2
-                className="text-2xl md:text-3xl font-bold text-[#1B1464] mb-3"
-  
+            <div className="flex items-center gap-2 text-xs sm:text-sm mb-4 font-medium">
+              <Link
+                to="/"
+                className="text-white/75 hover:text-[#F5A623] transition-colors"
               >
-                {item.title}
-              </h2>
+                Home
+              </Link>
 
-              {/* Content */}
-              <p
-                className="text-gray-500 text-sm md:text-lg leading-relaxed whitespace-pre-line max-w-md mx-auto"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
-              >
-                {item.content}
-              </p>
+              <span className="text-white/50">/</span>
+
+              <span className="text-[#F5A623]">About</span>
             </div>
-          ))}
-        </section>
 
-        {/*  OUR CORE VALUES SECTION */}
-        <section className="bg-[#1e1b4b] py-16 px-6 rounded-[20px] max-w-6xl mx-auto mb-16">
-          <p
-            className="text-[#F5A623] text-xs font-bold uppercase tracking-[0.25em] text-center mb-3"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
-          >
-            What We Stand For
-          </p>
-          <h2
-            className="text-white text-center text-2xl md:text-4xl font-bold mb-14"
-            style={{ fontFamily: "'Syne', sans-serif" }}
-          >
-            Our Core Values
-          </h2>
-          <div className="max-w-xl mx-auto space-y-6">
-            {coreValues.map((val) => (
-              <div
-                key={val.id}
-                className="relative border border-white/20 rounded-2xl p-6 flex items-center gap-4"
-              >
-                {val.pos === "left" && (
-                  <div className="w-10 h-10 bg-yellow-500 rounded-full shrink-0 flex items-center justify-center text-[#1e1b4b] font-bold">
-                    {val.number}
-                  </div>
-                )}
-                <div
-                  className={
-                    val.pos === "right" ? "text-left pr-12" : "text-left"
-                  }
-                >
-                  <h4 className="text-white font-bold text-xl md:text-2xl">
-                    {val.title}
-                  </h4>
-                  <p className="text-white/60 text-sm md:text-lg mt-1 leading-snug">
-                    {val.desc}
-                  </p>
-                </div>
-                {val.pos === "right" && (
-                  <div className="absolute right-6 w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-[#1e1b4b] font-bold">
-                    {val.number}
-                  </div>
-                )}
-              </div>
-            ))}
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white font-semibold tracking-tight">
+              About us
+            </h1>
+
           </div>
         </section>
 
-        {/*  OUR ACHIEVEMENTS SECTION (Horizontal Scroll) */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+
+        {/* INTRODUCTION */}
+        <section className="py-16 sm:py-20 px-6 sm:px-8">
+
           <div className="max-w-6xl mx-auto">
-            {/* Heading */}
-            <h2 className="text-[#1e1b4b] text-3xl md:text-4xl font-bold mb-8">
-              Our Achievements
-            </h2>
 
-            {/* Scroll Container */}
-            <div className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
-              {achievements.map((ach) => (
-                <div
-                  key={ach.id}
-                  className="min-w-55 sm:min-w-65 md:min-w-70 border border-gray-100 rounded-3xl p-6 sm:p-8 text-center snap-start shadow-sm flex flex-col items-center bg-white hover:shadow-md transition-all duration-300"
-                >
-                  {/* Icon */}
-                  <div className={`p-4 rounded-full ${ach.bg}`}>
-                    <ach.icon
-                      className={`w-5 h-5 md:w-8 md:h-8 ${ach.color}`}
-                    />
-                  </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-                  {/* Title */}
-                  <h4 className="text-[#1e1b4b] font-semibold text-lg md:text-xl leading-tight mb-2">
-                    {ach.title}
-                  </h4>
+              {/* LEFT: INTRODUCTION */}
+              <div>
 
-                  {/* Subtitle */}
-                  <p className="text-gray-400 text-sm  md:text-lg">
-                    {ach.subtitle}
-                  </p>
+                <p className="text-[#D99217] uppercase tracking-[0.2em] text-xs font-bold mb-4">
+                  Get to know us
+                </p>
+
+                <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.15] text-[#173F32] mb-6">
+                  Driven by Purpose.
+                  <span className="block text-[#D99217]">
+                    Powered by People.
+                  </span>
+                </h2>
+
+                <p className="text-gray-600 text-sm sm:text-base leading-[1.9] mb-5">
+                  Enactus FUTO is part of a global network of students and
+                  leaders using entrepreneurial action to transform lives.
+                  We bring together passionate individuals who believe in
+                  creating meaningful and sustainable change through
+                  innovation and collaboration.
+                </p>
+
+                <p className="text-gray-600 text-sm sm:text-base leading-[1.9]">
+                  Through our projects and initiatives, we empower students
+                  to identify challenges in their communities and develop
+                  practical solutions that make a difference.
+                </p>
+
+                <div className="mt-8">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-3 bg-[#17120D] text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-[#F5A623] hover:text-[#17120D] transition-all duration-300"
+                  >
+                    Get in touch
+                    <ArrowRight size={16} />
+                  </Link>
                 </div>
-              ))}
+
+              </div>
+
+
+              {/* RIGHT: MISSION AND VISION */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                {aboutCards.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[#FFFDF7] border border-[#EAE2D3] rounded-2xl p-7 sm:p-8 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#173F32]/5 transition-all duration-300"
+                  >
+
+                    <div className="w-14 h-14 rounded-full bg-[#F5A623]/15 flex items-center justify-center mb-6">
+                      <img
+                        src={Icon}
+                        alt=""
+                        className="w-7 h-7 object-contain"
+                      />
+                    </div>
+
+                    <h3 className="font-serif text-2xl text-[#173F32] mb-4">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-gray-600 text-sm leading-[1.85] whitespace-pre-line">
+                      {item.content}
+                    </p>
+
+                  </div>
+                ))}
+
+              </div>
+
             </div>
+
           </div>
         </section>
 
-        {/* Be Part of a Global Movement */}
-        <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="w-full bg-[#1e1b4b] rounded-[20px] overflow-hidden p-6 sm:p-8 shadow-xl">
-            {/* Title */}
-            <h2 className="text-white text-center text-2xl sm:text-3xl font-bold mb-6">
-              Be Part of a Global Movement
-            </h2>
 
-            {/* Image */}
-            <div className="rounded-2xl overflow-hidden mb-6">
-              <LazyImage
-                src={Picture1}
-                alt="Enactus global movement"
-                className="w-full h-48 sm:h-56 md:h-64 object-cover"
-              />
-            </div>
+        
+{/* CORE VALUES */}
+<section className="bg-[#FBF6EA] px-6 sm:px-8 py-20 sm:py-24">
 
-            {/* Text */}
-            <div className="space-y-4 text-center mb-8 max-w-2xl mx-auto">
-              <p className="text-white/90 text-sm sm:text-base leading-relaxed">
-                Enactus is a global community present in 35 countries, with over
-                72,000 students on more than 350 university campuses.
-              </p>
-              <p className="text-white/90 text-sm sm:text-base leading-relaxed">
-                As Enactus FUTO, we're proud to contribute to this worldwide
-                network dedicated to using entrepreneurial action to improve
-                lives and create a better, more sustainable world.
-              </p>
-            </div>
+  <div className="max-w-6xl mx-auto">
 
-            {/* Button */}
-            <div className="flex justify-end">
-              <a
-                href="https://chat.whatsapp.com/KnmxtlVli2F34b6RiCSjFL?mode=gi_t"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#F5A623] text-[#1e1b4b] font-semibold px-6 py-3 rounded-md hover:bg-[#e09415] transition-colors duration-200"
-              >
-                Join Group
-              </a>
-            </div>
-          </div>
-        </section>
+    {/* Section heading */}
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+
+      <div>
+        <p className="text-[#C18A29] text-xs font-bold uppercase tracking-[0.2em] mb-4">
+          What We Stand For
+        </p>
+
+        <h2 className="font-serif text-[#173F32] text-4xl sm:text-5xl lg:text-6xl leading-tight">
+          Our Core Values
+        </h2>
       </div>
+
+      <p className="text-gray-500 text-sm sm:text-base leading-relaxed max-w-sm">
+        The principles that guide our decisions, shape our culture
+        and inspire the impact we create in our communities.
+      </p>
+
+    </div>
+
+
+    {/* Two-by-two editorial grid */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-[#DED7C9]">
+
+      {coreValues.map((val, index) => (
+        <div
+          key={val.id}
+          className={`group relative py-9 sm:py-12 px-2 sm:px-8
+            border-b border-[#DED7C9]
+            ${index % 2 === 1 ? "sm:border-l sm:border-[#DED7C9] sm:pl-10" : "sm:pl-2"}
+          `}
+        >
+
+          <div className="flex items-start justify-between gap-4 mb-7">
+
+            {/* Large editorial number */}
+            <span className="font-serif text-5xl sm:text-6xl text-[#E9DFC9] group-hover:text-[#F5A623] transition-colors duration-300">
+              0{val.id}
+            </span>
+
+            {/* Small decorative mark */}
+            <span className="w-8 h-8 rounded-full border border-[#DED7C9] flex items-center justify-center text-[#B77B0D] text-sm group-hover:bg-[#F5A623] group-hover:border-[#F5A623] transition-all duration-300">
+              ↗
+            </span>
+
+          </div>
+
+          <h3 className="font-serif text-[#173F32] text-2xl sm:text-3xl mb-3">
+            {val.title}
+          </h3>
+
+          <p className="text-gray-600 text-sm sm:text-base leading-[1.85] max-w-md">
+            {val.desc}
+          </p>
+
+          {/* Subtle accent line */}
+          <div className="mt-7 w-10 h-[2px] bg-[#F5A623] group-hover:w-20 transition-all duration-300" />
+
+        </div>
+      ))}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+        {/* ACHIEVEMENTS */}
+        <section className="py-16 sm:py-20 px-6 sm:px-8 bg-[#FFFDF7]">
+
+          <div className="max-w-6xl mx-auto">
+
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+
+              <div>
+                <p className="text-[#D99217] text-xs font-bold uppercase tracking-[0.2em] mb-3">
+                  Our Milestones
+                </p>
+
+                <h2 className="font-serif text-[#173F32] text-3xl sm:text-4xl md:text-5xl">
+                  Our Achievements
+                </h2>
+              </div>
+
+              <p className="text-gray-500 text-sm max-w-sm leading-relaxed">
+                Celebrating the milestones and recognition that reflect
+                our commitment to creating positive change.
+              </p>
+
+            </div>
+
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+              {achievements.map((ach) => {
+                const AchievementIcon = ach.icon;
+
+                return (
+                  <div
+                    key={ach.id}
+                    className="bg-[#FBF6EA] border border-[#EAE2D3] rounded-2xl p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5 transition-all duration-300"
+                  >
+
+                    <div className="w-14 h-14 rounded-full bg-[#F5A623]/20 flex items-center justify-center mb-7">
+
+                      <AchievementIcon
+                        size={27}
+                        strokeWidth={1.7}
+                        className="text-[#B77B0D]"
+                      />
+
+                    </div>
+
+                    <h3 className="font-serif text-[#173F32] text-xl sm:text-2xl leading-tight mb-3">
+                      {ach.title}
+                    </h3>
+
+                    <p className="text-gray-500 text-sm leading-relaxed">
+                      {ach.subtitle}
+                    </p>
+
+                  </div>
+                );
+              })}
+
+            </div>
+
+          </div>
+        </section>
+
+
+        {/* GLOBAL MOVEMENT */}
+        <section className="py-16 sm:py-20 px-6 sm:px-8">
+
+          <div className="max-w-6xl mx-auto">
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 bg-[#173F32] rounded-[28px] overflow-hidden">
+
+              {/* IMAGE */}
+              <div className="min-h-[280px] sm:min-h-[380px] lg:min-h-full">
+
+                <LazyImage
+                  src={Picture1}
+                  alt="Enactus global movement"
+                  className="w-full h-full min-h-[280px] sm:min-h-[380px] object-cover"
+                />
+
+              </div>
+
+
+              {/* CONTENT */}
+              <div className="p-7 sm:p-10 lg:p-14 flex flex-col justify-center">
+
+                <p className="text-[#F5A623] text-xs font-bold uppercase tracking-[0.2em] mb-4">
+                  Beyond FUTO
+                </p>
+
+                <h2 className="font-serif text-white text-3xl sm:text-4xl md:text-5xl leading-tight mb-7">
+                  Be Part of a
+                  <span className="block text-[#F5A623]">
+                    Global Movement
+                  </span>
+                </h2>
+
+                <div className="space-y-4 mb-8">
+
+                  <p className="text-white/75 text-sm sm:text-base leading-[1.9]">
+                    Enactus is a global community present in 35 countries,
+                    with over 72,000 students on more than 350 university
+                    campuses.
+                  </p>
+
+                  <p className="text-white/75 text-sm sm:text-base leading-[1.9]">
+                    As Enactus FUTO, we're proud to contribute to this
+                    worldwide network dedicated to using entrepreneurial
+                    action to improve lives and create a better, more
+                    sustainable world.
+                  </p>
+
+                </div>
+
+                <div>
+                  <a
+                    href="https://chat.whatsapp.com/KnmxtlVli2F34b6RiCSjFL?mode=gi_t"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 bg-[#F5A623] text-[#17120D] font-semibold px-7 py-3.5 rounded-full hover:bg-white transition-all duration-300 text-sm"
+                  >
+                    Join Group
+                    <ArrowRight size={16} />
+                  </a>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </main>
     </>
   );
 };

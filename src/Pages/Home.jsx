@@ -1,18 +1,20 @@
 import React from "react";
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 import image from "../assets/Achievements/ESW.jpg";
 
-import ScrollToTop from "../component/ScrollToTop";
 import Bulb from "../assets/bulb.png";
 import Icon from "../assets/icon.png";
 import Quote from "../assets/quoteIcon.png";
 
 import People from "../assets/people.png";
 import SDG from "../assets/sdg.png";
-import logo from "../assets/logo.png";
 import EcoFuel from "../assets/ecoFuel.jpeg";
 import RunAm from "../assets/runAm.png";
 import UniClear from "../assets/uniclear.jpeg";
@@ -31,8 +33,20 @@ const stats = [
   { target: 7, suffix: "", label: "SDGs Addressed", icon: SDG },
 ];
 
+// Card colour themes for the stats, cycled in order
+const cardThemes = [
+  { card: "bg-[#17120e]", number: "text-[#F7C873]", label: "text-white/70" },
+  { card: "bg-[#F2A93B]", number: "text-[#0F5132]", label: "text-[#17120e]/80" },
+  {
+    card: "bg-[#F2EBDD] border border-[#17120e]/10",
+    number: "text-[#C0392B]",
+    label: "text-[#17120e]/80",
+  },
+  { card: "bg-[#17120e]", number: "text-[#F7C873]", label: "text-white/70" },
+];
+
 // Count-up logic lives here — no separate file needed
-const StatCard = ({ target, suffix, label, icon }) => {
+const StatCard = ({ target, suffix, label, icon, index }) => {
   const [count, setCount] = useState(0);
   const [started, setStarted] = useState(false);
   const ref = useRef(null);
@@ -65,14 +79,25 @@ const StatCard = ({ target, suffix, label, icon }) => {
     requestAnimationFrame(animate);
   }, [started, target]);
 
+  const theme = cardThemes[index % cardThemes.length];
+
   return (
-    <div ref={ref} className="flex flex-col items-center  gap-2 p-6">
-      <img src={icon} alt={label} className="w-10 h-10 mb-1" />
-      <span className="text-3xl md:text-4xl font-bold text-[#1B1464]">
-        {count.toLocaleString()}
-        {suffix}
-      </span>
-      <span className="text-gray-500 text-sm text-center">{label}</span>
+    <div
+      ref={ref}
+      className={`flex items-center gap-4 rounded-3xl px-5 py-5 ${theme.card}`}
+    >
+      <div className="shrink-0 w-14 h-14 rounded-full bg-[#FFC800] flex items-center justify-center">
+        <img src={icon} alt={label} className="w-8 h-8 object-contain" />
+      </div>
+      <div className="min-w-0">
+        <p
+          className={`font-serif font-semibold leading-none text-4xl lg:text-4xl xl:text-5xl tabular-nums ${theme.number}`}
+        >
+          {count.toLocaleString()}
+          {suffix}
+        </p>
+        <p className={`mt-1.5 text-sm font-semibold ${theme.label}`}>{label}</p>
+      </div>
     </div>
   );
 };
@@ -130,7 +155,6 @@ const events = [
     description:
       "Marking a new chapter in Enactus FUTO's journey as outgoing executives pass on leadership, experience, and responsibility to the next team, ensuring continuity and sustained impact.",
   },
-
 ];
 
 // testimonials
@@ -169,16 +193,304 @@ const testimonials = [
   },
 ];
 
+const AboutSection = () => (
+  <section className="w-full bg-[#17120e] py-16 md:py-24">
+    <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
+      <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        {/* Text Content */}
+        <div className="max-w-xl">
+          <div className="mb-5 flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#F5A623]" />
+            <span className="text-base font-semibold text-[#F5A623]">
+              Who We Are
+            </span>
+          </div>
+
+          <h2 className="mb-6 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl lg:text-6xl">
+            Turning Ideas Into{" "}
+            <span className="text-[#F5A623]">Real Impact.</span>
+          </h2>
+
+          <p className="mb-5 text-base leading-8 text-[#d9cfc0] md:text-lg">
+            Enactus FUTO is part of a global network of student, academic, and
+            business leaders committed to using the power of entrepreneurial
+            action to transform lives and shape a better, more sustainable
+            world.
+          </p>
+
+          <p className="mb-8 text-base leading-8 text-[#d9cfc0] md:text-lg">
+            We enable students to develop innovative solutions to real-world
+            challenges while building essential leadership, teamwork, and
+            business skills.
+          </p>
+
+          <Link
+            to="/about"
+            className="group inline-flex items-center gap-2 font-bold text-white"
+          >
+            Learn More
+            <ArrowRight
+              size={18}
+              className="text-[#F5A623] transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+
+        {/* Image */}
+        <div className="relative w-full">
+          <img
+            src={image}
+            alt="Enactus FUTO students working together to create meaningful community impact"
+            className="aspect-video w-full rounded-3xl object-cover"
+            loading="lazy"
+          />
+
+          <div className="absolute bottom-5 left-5 rounded-full bg-[#F5A623] px-5 py-2.5 shadow-lg">
+            <p className="text-sm font-bold text-[#17120e]">
+              People. Prosperity. Planet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const ProjectsSection = () => {
+  const scrollRef = useRef(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateArrows = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener("resize", updateArrows);
+    return () => window.removeEventListener("resize", updateArrows);
+  }, []);
+
+  const scrollByCard = (dir) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.firstElementChild;
+    const step = card ? card.offsetWidth + 24 : 400;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
+  const arrowBtn =
+    "hidden md:flex absolute top-[245px] -translate-y-1/2 z-10 h-12 w-12 items-center justify-center rounded-full bg-[#17120e] text-white shadow-lg transition-opacity duration-200";
+
+  return (
+    <section className="w-full bg-[#FAF6EA] py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
+        {/* Header */}
+        <div className="mb-10">
+          <div className="mb-3 flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#C98A1B]" />
+            <span className="text-sm font-semibold text-[#0F5132]">
+              What We Do
+            </span>
+          </div>
+          <h2 className="mb-4 font-serif text-4xl font-bold tracking-tight text-[#17120e] md:text-6xl">
+            Our Projects
+          </h2>
+          <p className="max-w-xl text-base leading-relaxed text-[#17120e]/65 md:text-lg">
+            Explore our Enactus FUTO projects, where ideas are transformed into
+            impactful solutions that address real world problems and empower
+            communities.
+          </p>
+        </div>
+
+        {/* Carousel */}
+        <div className="relative">
+          <button
+            onClick={() => scrollByCard(-1)}
+            disabled={!canPrev}
+            aria-label="Previous projects"
+            className={`${arrowBtn} -left-6 ${
+              canPrev ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <button
+            onClick={() => scrollByCard(1)}
+            disabled={!canNext}
+            aria-label="Next projects"
+            className={`${arrowBtn} -right-6 ${
+              canNext ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <ChevronRight size={24} />
+          </button>
+
+          <div
+            ref={scrollRef}
+            onScroll={updateArrows}
+            className="no-scrollbar flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto px-1 pb-6 pt-2"
+          >
+            {projects.map((project) => (
+              <div
+                key={project.id}
+                className="group flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:w-[360px] lg:w-[380px]"
+              >
+                {/* Image with category badge */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <LazyImage
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    className={`${project.badgeColor} absolute left-4 top-4 inline-block rounded-full px-3.5 py-1 text-sm font-semibold text-white`}
+                  >
+                    {project.category}
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="flex flex-1 flex-col gap-2 p-6">
+                  <h3 className="font-serif text-[22px] font-bold leading-snug text-[#17120e]">
+                    {project.title}
+                  </h3>
+                  <p className="flex-1 text-[15px] leading-relaxed text-[#17120e]/65">
+                    {project.description}
+                  </p>
+                  <div className="mt-3 border-t border-black/10 pt-3">
+                    <span
+                      className={`text-xs font-semibold uppercase tracking-wide ${project.metricColor}`}
+                    >
+                      {project.metric}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const EventsSection = () => (
+  <section
+    className="w-full bg-[#17120e] py-16 md:py-24"
+    style={{ fontFamily: "'DM Sans', sans-serif" }}
+  >
+    <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
+      <h2
+        className="mb-10 font-serif text-4xl font-bold tracking-tight text-white md:mb-14 md:text-6xl"
+      >
+        Upcoming Events
+      </h2>
+
+      {/* Schedule-style list */}
+      <div className="border-b border-white/15">
+        {events.map((event) => (
+          <div
+            key={event.id}
+            className="grid gap-4 border-t border-white/15 py-8 md:grid-cols-[260px_1fr] md:gap-10 md:py-10"
+          >
+            <p className="text-lg font-semibold text-[#F5A623] md:pt-1.5">
+              {event.date}
+            </p>
+
+            <div className="max-w-2xl">
+              <h3
+                className="mb-3 font-serif text-2xl font-bold leading-snug text-white md:text-3xl"
+              >
+                {event.title}
+              </h3>
+              <p className="text-base leading-relaxed text-[#d9cfc0] md:text-lg">
+                {event.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+const TestimonialsSection = () => (
+  <section
+    className="w-full bg-[#FAF6EA] py-16 md:py-24"
+    style={{ fontFamily: "'DM Sans', sans-serif" }}
+  >
+    <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
+      <div className="mb-10 md:mb-14">
+        <span className="mb-5 block h-1 w-10 rounded-full bg-[#F5A623]" />
+        <h2
+          className="font-serif text-4xl font-bold tracking-tight text-[#17120e] md:text-6xl"
+        >
+          Testimonials
+        </h2>
+      </div>
+
+      <div className="columns-1 gap-6 lg:columns-2">
+        {testimonials.map((t) => {
+          const paragraphs = Array.isArray(t.quote) ? t.quote : [t.quote];
+          return (
+            <div
+              key={t.id}
+              className="mb-6 break-inside-avoid rounded-3xl border border-black/5 bg-white p-8 shadow-sm md:p-10"
+            >
+              <div className="mb-5 h-9 w-9 opacity-80">
+                <LazyImage src={Quote} alt="" />
+              </div>
+
+              <div className="space-y-4">
+                {paragraphs.map((para, i) => (
+                  <p
+                    key={i}
+                    className="text-[15px] leading-7 text-[#17120e]/75 md:text-base md:leading-8"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
+
+              <div className="mt-8 flex items-center gap-4 border-t border-black/10 pt-6">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#F5A623]">
+                  <LazyImage
+                    src={t.image}
+                    alt={t.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-sans font-bold text-[#17120e]">
+                    {t.name}
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold tracking-wide text-[#0F5132]">
+                    {t.role}
+                  </p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
 const Home = () => {
   return (
     <>
       <SEO
         title="Home"
         description="Enactus FUTO ,empowering students at Federal University of Technology Owerri to create positive change through entrepreneurial action."
-        keywords="Enactus FUTO, FUTO student organizations, FUTO clubs, Federal University Technology Owerri, Enactus Nigeria, student entrepreneurship FUTO Owerri"
+        keywords="Enactus FUTO, FUTO student organizations, FUTO clubs, Federal University Technology Owerri,   Nigeria, student entrepreneurship FUTO Owerri"
         url="https://enactusfuto.org"
       />
-      <div className="w-full bg-gray-100">
+      <div className="w-full bg-[#FAF6EA]">
         {/* hero section */}
 
         <section
@@ -197,297 +509,67 @@ const Home = () => {
 
         {/* Stats Section */}
         <section className="w-full  py-12 md:py-16">
-          <div className=" mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 ">
-              {stats.map((stat) => (
-                <StatCard key={stat.label} {...stat} />
+          <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
+            {/* Label + heading */}
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#C98A1B]" />
+              <span className="text-[#0F5132] text-sm font-semibold">
+                People. Prosperity. Planet.
+              </span>
+            </div>
+            <h2 className="font-serif font-bold text-[#17120e] text-4xl md:text-6xl tracking-tight mb-10">
+              Our Impact So Far
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {stats.map((stat, i) => (
+                <StatCard key={stat.label} {...stat} index={i} />
               ))}
             </div>
           </div>
         </section>
 
         {/* about */}
-
-        <section className="w-full py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
-              {/* Text Content */}
-              <div className="max-w-xl">
-                <p
-                  className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#F5A623]"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  Who We Are
-                </p>
-
-                <h2
-                  className="mb-6 text-3xl font-extrabold leading-tight text-[#1B1464] sm:text-4xl lg:text-5xl"
-                  style={{ fontFamily: "'Syne', sans-serif" }}
-                >
-                  Turning Ideas Into{" "}
-                  <span className="text-[#F5A623]">Real Impact.</span>
-                </h2>
-
-                <p
-                  className="mb-5 text-base leading-8 text-[#4a4a6a] md:text-lg"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  Enactus FUTO is part of a global network of student, academic,
-                  and business leaders committed to using the power of
-                  entrepreneurial action to transform lives and shape a better,
-                  more sustainable world.
-                </p>
-
-                <p
-                  className="mb-8 text-base leading-8 text-[#4a4a6a] md:text-lg"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  We enable students to develop innovative solutions to
-                  real-world challenges while building essential leadership,
-                  teamwork, and business skills.
-                </p>
-
-                <Link
-                  to="/about"
-                  className="group inline-flex items-center justify-center gap-3 rounded-md bg-[#F5A623] px-6 py-3.5 font-bold text-[#1B1464] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e09415] hover:shadow-lg"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  Learn More
-                  <ArrowRight
-                    size={18}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </Link>
-              </div>
-
-              {/* Image */}
-              <div className="relative mx-auto w-full max-w-xl md:ml-auto">
-                <div className="absolute -right-3 -top-3 h-full w-full rounded-2xl border-2 border-[#F5A623] sm:-right-4 sm:-top-4" />
-
-                <img
-                  src={image}
-                  alt="Enactus FUTO students working together to create meaningful community impact"
-                  className="relative z-10 aspect-[4/3] w-full rounded-2xl object-cover shadow-xl"
-                  loading="lazy"
-                />
-
-                <div className="absolute -bottom-4 left-4 z-20 rounded-lg bg-[#1B1464] px-5 py-3 shadow-lg sm:bottom-5 sm:-left-5">
-                  <p
-                    className="text-sm font-bold text-white"
-                    style={{ fontFamily: "'DM Sans', sans-serif" }}
-                  >
-                    People. Prosperity. Planet.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <AboutSection />
 
         {/* Our Projects */}
-        <section className="w-full py-16 px-6 md:px-12 lg:px-24 ">
-          {/* Header — fully centered */}
-          <div className="text-center mb-12">
-            <p className="text-[#F5A623] text-xs font-bold uppercase tracking-[0.25em] mb-3">
-              What We Do
-            </p>
-            <h2 className="text-3xl md:text-5xl font-bold text-[#1B1464] mb-4">
-              Our Projects
-            </h2>
-            <div className="w-12 h-1 bg-[#F5A623] mx-auto mb-6 rounded-full" />
-            <p className="text-gray-500 text-base md:text-lg max-w-xl leading-relaxed mx-auto">
-              Explore our Enactus FUTO projects, where ideas are transformed
-              into impactful solutions that address real world problems and
-              empower communities.
-            </p>
-          </div>
-
-          {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ">
-            {projects.map((project, index) => (
-              <div
-                key={project.id}
-                className="group cursor-pointer  md:mb-0 flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                style={{
-                  top: `calc(80px + ${index * 200}px)`,
-                  zIndex: index + 1,
-                }}
-              >
-                {/* Image with overlay on hover */}
-                <div className="relative overflow-hidden ">
-                  <LazyImage
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                  />
-                  {/* Category badge over image */}
-                </div>
-
-                {/* Content */}
-                <div className="flex flex-col flex-1 p-6 gap-2">
-                  <span
-                    className={`  ${project.badgeColor}  text-white text-xs px-3 py-1 rounded-full font-medium inline-block w-fit`}
-                  >
-                    {project.category}
-                  </span>
-                  <h3 className="text-lg font-bold text-[#1B1464] leading-snug">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed flex-1">
-                    {project.description}
-                  </p>
-
-                  {/* Footer */}
-                  <div className="flex justify-between items-center pt-3 border-t border-gray-100 mt-2">
-                    <span
-                      className={`text-xs font-semibold ${project.metricColor} uppercase tracking-wide`}
-                    >
-                      {project.metric}
-                    </span>
-                    {/* <div className="w-8 h-8 rounded-full bg-[#1B1464]/5 flex items-center justify-center group-hover:bg-[#F5A623] transition-colors duration-300">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-[#1B1464] group-hover:text-white transition-colors duration-300"
-                    >
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </div> */}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <ProjectsSection />
 
         {/* upcoming event */}
-        <section className="bg-[#1e1b4b] py-16 px-6 md:px-12 lg:px-24">
-          <div className="w-full mx-auto">
-            <h2
-              className="text-3xl md:text-5xl font-bold text-white mb-10"
-              style={{ fontFamily: "'Syne', sans-serif" }}
-            >
-              Upcoming Events
-            </h2>
-
-            <div className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory no-scrollbar">
-              {events.map((event) => (
-                <div
-                  key={event.id}
-                  className="min-w-[85%] md:min-w-100 bg-white rounded-4xl p-8 md:p-10 snap-start flex flex-col justify-center min-h-55"
-                >
-                  <span className="text-indigo-900/60 font-medium mb-4 block">
-                    {event.date}
-                  </span>
-
-                  <h3
-                    className="text-2xl font-bold text-[#1e1b4b] mb-4"
-                    style={{ fontFamily: "'Syne', sans-serif" }}
-                  >
-                    {event.title}
-                  </h3>
-
-                  <p
-                    style={{ fontFamily: "'DM Sans', sans-serif" }}
-                    className="text-gray-600 leading-relaxed text-sm md:text-lg"
-                  >
-                    {event.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <EventsSection />
 
         {/* Testimonials */}
-        <section className="py-16 px-6 md:px-12 lg:px-24">
-          <div className="max-w-7xl mx-auto">
-            <h2
-              style={{ fontFamily: "'Syne', sans-serif" }}
-              className="text-3xl md:text-5xl text-center font-bold text-[#1B1464] pb-20"
-            >
-              Testimonials
-            </h2>
-
-            {/* Grid Layout: 1 col on mobile, 2 cols on desktop */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-              {testimonials.map((t) => (
-                <div
-                  key={t.id}
-                  className="relative bg-white border border-gray-100 rounded-[40px] p-8 md:p-10 shadow-sm flex flex-col md:flex-row items-center gap-6"
-                >
-                  {/* Quote Icon (Top Right) */}
-                  <div className="absolute top-6 md:top-2 right-8   h-8 w-8 opacity-60">
-                    <LazyImage src={Quote} alt="" />
-                  </div>
-
-                  {/* Profile Image */}
-                  <div className="shrink-0">
-                    <div className="w-32 h-32 rounded-full overflow-hidden ">
-                      <LazyImage
-                        src={t.image}
-                        alt={t.name}
-                        className="w-full h-full object-cover transition-all duration-300"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Text Content */}
-                  <div className="mb-6 space-y-3">
-                    {Array.isArray(t.quote) ? (
-                      t.quote.map((para, i) => (
-                        <p
-                          key={i}
-                          className="text-gray-600 text-[15px] leading-relaxed italic"
-                        >
-                          {para}
-                        </p>
-                      ))
-                    ) : (
-                      <p className="text-gray-600 text-[15px] leading-relaxed italic">
-                        {t.quote}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TestimonialsSection />
 
         {/* CTA */}
-        <section>
-          <div className="w-full py-16 px-6 md:px-18 lg:px-24 mx-auto">
-            {/* The CTA Card */}
-            <div className="bg-[#1e1b4b] rounded-[48px] p-12 md:p-24 text-center">
-              <h2
-                style={{ fontFamily: "'Syne', sans-serif" }}
-                className="text-3xl md:text-5xl font-bold text-white mb-8 tracking-tight"
-              >
-                Ready to Make an Impact?
-              </h2>
+        <section className="w-full py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
+            <div className="grid items-end gap-8 rounded-3xl bg-[#F5A623] p-8 md:grid-cols-[1fr_auto] md:gap-12 md:p-14">
+              <div>
+                <h2 className="mb-5 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-[#17120e] md:text-6xl">
+                  Ready to Make an Impact?
+                </h2>
+                <p
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  className="max-w-xl text-base leading-relaxed text-[#17120e]/80 md:text-lg"
+                >
+                  Join our team of passionate students working to create
+                  positive change in our community through entrepreneurial
+                  action.
+                </p>
+              </div>
 
-              <p
+              <Link
+                to="/team"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
-                className="text-white/90 text-sm md:text-lg max-w-xl mx-auto leading-relaxed mb-12 font-light"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#17120e] px-8 py-4 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-[#17120e]"
               >
-                Join our team of passionate students working to create positive
-                change in our community through entrepreneurial action.
-              </p>
-
-              {/* The Button - Matches Figma's gold and rounded style */}
-              <button className="bg-[#FFB800] hover:bg-[#e6a600] text-[#1e1b4b] font-bold py-4 px-8 rounded-2xl flex items-center gap-2 mx-auto transition-transform active:scale-95">
-                <Link to="/team">
-                  Get Involved
-                  <span className="text-xl">→</span>
-                </Link>
-              </button>
+                Get Involved
+                <ArrowRight
+                  size={18}
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </Link>
             </div>
           </div>
         </section>

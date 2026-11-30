@@ -1,22 +1,14 @@
 import React from "react";
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import Hero from "../component/Hero";
-
-import Logo from "../assets/logo.png";
-import Picture1 from "../assets/gallery/pics1.jpeg";
-import Picture5 from "../assets/gallery/pics5.jpeg";
 import Picture6 from "../assets/gallery/pics6.jpeg";
 import GallerySection from "../component/Gallery";
 import ExecutivesSection from "../component/executiveCard";
 import FacultyAdvisor from "../component/FacultyAdvisor";
 import SEO from "../component/SEO.jsx";
 import LazyImage from "../component/LazyImage";
-
-
-
 
 const Team = () => {
   return (
@@ -26,80 +18,109 @@ const Team = () => {
         description="Meet the 2025/2026 Enactus FUTO executive team and members driving innovation and social impact at Federal University of Technology Owerri."
         url="https://enactusfuto.org/team"
       />
-      <div className="w-full bg-gray-100">
-        {/* hero section */}
-        <section
-          className="relative w-full overflow-hidden"
-          style={{ height: "100dvh" }}
-        >
-          <Hero
-            tag="Our People"
-            headline="The Minds Behind"
-            highlight="Every Impact"
-            subtext="Meet the passionate student leaders driving innovation, sustainability, and change across every Enactus FUTO project."
-         
-          />
-        </section>
-           {/* Faculty Advisor */}
-        <section className="py-14 px-4 sm:px-6 lg:px-8 bg-gray-100">
+
+      <main className="w-full bg-[#FBF6EA]">
+        {/* HERO */}
+        <section className="relative h-[250px] sm:h-[300px] overflow-hidden">
+        
+                  <img
+                    src={Picture6}
+                    alt="Enactus FUTO community"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+        
+                  <div className="absolute inset-0 bg-black/65" />
+        
+                  <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 h-full flex flex-col justify-end pb-10">
+        
+                    <div className="flex items-center gap-2 text-xs sm:text-sm mb-4 font-medium">
+                      <Link
+                        to="/"
+                        className="text-white/75 hover:text-[#F5A623] transition-colors"
+                      >
+                        Home
+                      </Link>
+        
+                      <span className="text-white/50">/</span>
+        
+                      <span className="text-[#F5A623]">Team</span>
+                    </div>
+        
+                    <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white font-semibold tracking-tight">
+                      Team
+                    </h1>
+        
+                  </div>
+                </section>
+
+        {/* FACULTY ADVISOR */}
+        <section className="px-6 sm:px-8 py-20 sm:py-24">
           <FacultyAdvisor />
         </section>
 
-        {/* Executive Team */}
-        <section className=" bg-gray-100">
+        {/* EXECUTIVE TEAM */}
+        <section className="bg-[#FFFDF7] py-20 sm:py-24 px-6 sm:px-8">
           <ExecutivesSection />
         </section>
 
-     
-
-        {/* Gallery Section */}
-        <section>
+        {/* TEAM GALLERY */}
+        <section className="py-20 sm:py-24">
           <GallerySection />
         </section>
 
-        {/* Be Part of a Global Movement */}
-        <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="w-full bg-[#1e1b4b] rounded-[20px] overflow-hidden p-6 sm:p-8 shadow-xl">
-            {/* Title */}
-            <h2 className="text-white text-center text-2xl sm:text-3xl font-bold mb-6">
-              Be Part of a Global Movement
-            </h2>
+        {/* GLOBAL MOVEMENT */}
+        <section className="px-6 sm:px-8 py-16 sm:py-20">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-[28px] bg-[#173F32]">
+              {/* IMAGE */}
+              <div className="min-h-[280px] sm:min-h-[380px]">
+                <LazyImage
+                  src={Picture6}
+                  alt="Enactus global movement"
+                  className="w-full h-full min-h-[280px] sm:min-h-[380px] object-cover"
+                />
+              </div>
 
-            {/* Image */}
-            <div className="rounded-2xl overflow-hidden mb-6">
-              <LazyImage
-                src={Picture6}
-                alt="Enactus global movement"
-                className="w-full h-48 sm:h-56 md:h-64 object-cover"
-              />
-            </div>
+              {/* CONTENT */}
+              <div className="p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+                <p className="text-[#F5A623] text-xs font-bold uppercase tracking-[0.2em] mb-5">
+                  Beyond FUTO
+                </p>
 
-            {/* Text */}
-            <div className="space-y-4 text-center mb-8 max-w-2xl mx-auto">
-              <p className="text-white/90 text-sm sm:text-base leading-relaxed">
-                Enactus is a global community present in 35 countries, with over
-                72,000 students on more than 350 university campuses.
-              </p>
-              <p className="text-white/90 text-sm sm:text-base leading-relaxed">
-                As Enactus FUTO, we're proud to contribute to this worldwide
-                network dedicated to using entrepreneurial action to improve
-                lives and create a better, more sustainable world.
-              </p>
-            </div>
+                <h2 className="font-serif text-white text-3xl sm:text-4xl lg:text-5xl leading-tight mb-7">
+                  Be Part of a
+                  <span className="block text-[#F5A623]">Global Movement</span>
+                </h2>
 
-            {/* Button */}
-            <div className="flex justify-end">
-              <a
-                href="https://chat.whatsapp.com/KnmxtlVli2F34b6RiCSjFL?mode=gi_t"
-                rel="noopener noreferrer"
-                className="bg-[#F5A623] text-[#1e1b4b] font-semibold px-6 py-3 rounded-md hover:bg-[#e09415] transition-colors duration-200"
-              >
-                Join Group
-              </a>
+                <div className="space-y-4 mb-9">
+                  <p className="text-white/75 text-sm sm:text-base leading-[1.9]">
+                    Enactus is a global community present in 35 countries, with
+                    over 72,000 students on more than 350 university campuses.
+                  </p>
+
+                  <p className="text-white/75 text-sm sm:text-base leading-[1.9]">
+                    As Enactus FUTO, we're proud to contribute to this worldwide
+                    network dedicated to using entrepreneurial action to improve
+                    lives and create a better, more sustainable world.
+                  </p>
+                </div>
+
+                <div>
+                  <a
+                    href="https://chat.whatsapp.com/KnmxtlVli2F34b6RiCSjFL?mode=gi_t"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 bg-[#F5A623] text-[#17120D] font-semibold px-7 py-3.5 rounded-full hover:bg-white transition-all duration-300 text-sm"
+                  >
+                    Join Group
+                    <ArrowRight size={16} />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
-      </div>
+      </main>
     </>
   );
 };

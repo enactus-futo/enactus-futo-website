@@ -8,6 +8,8 @@ import Achievement from "../Pages/Achievements";
 import ScrollToTop from "../component/ScrollToTop";
 import SharedLayOut from "../component/layOut/SharedLayOut";
 import NotFound from "../Pages/NotFound";
+import NewsAndMedia from "../Pages/News";
+import Gallery from "../Pages/Gallery";
 
 export function Routes() {
   const routes = [
@@ -36,6 +38,22 @@ export function Routes() {
         {
           path: "achievements",
           element: <Achievement />,
+        },
+        {
+          path: "achievements",
+          element: <Achievement />,
+        },
+        {
+          path: "achievements",
+          element: <Achievement />,
+        },
+        {
+          path: "news",
+          element: <NewsAndMedia />,
+        },
+        {
+          path: "gallery",
+          element: <Gallery />,
         },
         {
           path: "*",

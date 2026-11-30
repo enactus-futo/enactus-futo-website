@@ -1,255 +1,238 @@
-import React from "react";
-import { useState, useEffect } from "react";
+
+import { useState } from "react";
 import { Send } from "lucide-react";
 
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    category: "",
-    message: "",
-  });
+const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
 
-  const [categoryOpen, setCategoryOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+const initialFormData = {
+  name: "",
+  email: "",
+  category: "",
+  message: "",
+};
+
+const categories = ["Inquiry", "Partnership"];
+
+export default function ContactForm() {
+  const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-
-  const categories = ["Inquiry", "Partnership"];
-
-  const validate = () => {
-    const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
-    if (!formData.email.trim()) newErrors.email = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(formData.email))
-      newErrors.email = "Enter a valid email";
-    if (!formData.category) newErrors.category = "Please select a category";
-    if (!formData.message.trim()) newErrors.message = "Message is required";
-    return newErrors;
-  };
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+
+    setSubmitted(false);
+    setSubmitError("");
   };
 
-  const handleCategorySelect = (val) => {
-    setFormData((prev) => ({ ...prev, category: val }));
-    setCategoryOpen(false);
-    if (errors.category) setErrors((prev) => ({ ...prev, category: "" }));
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Please enter your name.";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Please enter your email.";
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
+    ) {
+      newErrors.email = "Please enter a valid email.";
+    }
+
+    if (!formData.category) {
+      newErrors.category = "Please select a subject.";
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Please enter your message.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const newErrors = validate();
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
 
-    setSubmitting(true); // add this state
+    if (!validateForm()) return;
+
+    setSubmitting(true);
+    setSubmitError("");
 
     try {
-      await fetch(
-     
-        {
-          method: "POST",
-          mode: "no-cors", // required for Apps Script
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
-
-      setSubmitted(true);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        category: "",
-        message: "",
+        body: JSON.stringify(formData),
       });
+
+      setFormData(initialFormData);
+      setSubmitted(true);
     } catch (error) {
-      console.error("Submission failed:", error);
+      console.error("Contact form error:", error);
+      setSubmitError("Unable to send your message. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
-  const inputClass = (field) =>
-    `w-full px-4 py-3 rounded-lg border text-sm text-gray-700 outline-none transition-all duration-200 focus:border-[#1e1b4b] focus:ring-2 focus:ring-[#1e1b4b]/10 ${
-      errors[field] ? "border-red-400 bg-red-50" : "border-gray-200 bg-white"
-    }`;
+  const inputStyles =
+    "w-full rounded-md border border-[#D9E1DA] bg-white px-4 py-3 text-sm text-[#173F32] outline-none transition-colors placeholder:text-[#9AA69F] focus:border-[#173F32]";
 
-    useEffect(() => {
-  if (!submitted) return;
-  const timer = setTimeout(() => setSubmitted(false), 5000);
-  return () => clearTimeout(timer);
-}, [submitted]);
+  const labelStyles =
+    "mb-2 block text-sm font-medium text-[#263D32]";
 
   return (
-    <section className="py-16 px-2  md:px-8  bg-white rounded-2xl">
-      <div className="max-w-xl mx-auto   p-4 sm:p-10">
-        {/* Title */}
-        <h2 className="text-[#1e1b4b] text-xl sm:text-3xl font-bold text-center mb-8">
-          Send Us a Message
+    <div className="w-full border border-[#E1E7E1] bg-white p-5 sm:p-8">
+      <div className="mb-7">
+        <h2 className="text-2xl font-semibold tracking-tight text-[#173F32]">
+          Send us a message
         </h2>
 
-        {/* Success message */}
-        {submitted && (
-          <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm text-center">
-            ✅ Message sent! We'll get back to you soon.
-          </div>
-        )}
+        <p className="mt-2 text-sm leading-6 text-[#718078]">
+          Have a question or want to work with us? Fill in the form
+          and we'll get back to you.
+        </p>
+      </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Name */}
+      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-semibold text-[#1e1b4b] mb-1.5">
-              Name
+            <label htmlFor="name" className={labelStyles}>
+              Full name
             </label>
+
             <input
-              type="text"
+              id="name"
               name="name"
+              type="text"
+              autoComplete="name"
+              placeholder="Your name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Your full name"
-              className={inputClass("name")}
+              className={inputStyles}
             />
+
             {errors.name && (
-              <p className="mt-1 text-xs text-red-500">{errors.name}</p>
+              <p className="mt-1.5 text-xs text-red-600">
+                {errors.name}
+              </p>
             )}
           </div>
 
-          {/* Email */}
           <div>
-            <label className="block text-sm font-semibold text-[#1e1b4b] mb-1.5">
-              Email
+            <label htmlFor="email" className={labelStyles}>
+              Email address
             </label>
+
             <input
-              type="email"
+              id="email"
               name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="Your email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="your@email.com"
-              className={inputClass("email")}
+              className={inputStyles}
             />
+
             {errors.email && (
-              <p className="mt-1 text-xs text-red-500">{errors.email}</p>
+              <p className="mt-1.5 text-xs text-red-600">
+                {errors.email}
+              </p>
             )}
           </div>
+        </div>
 
-          {/* Phone */}
-          <div>
-            <label className="block text-sm font-semibold text-[#1e1b4b] mb-1.5">
-              Phone Number
-            </label>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="+234 000 000 0000"
-              className={inputClass("phone")}
-            />
-          </div>
+        <div>
+          <label htmlFor="category" className={labelStyles}>
+            Subject
+          </label>
 
-          {/* Category dropdown */}
-          <div className="relative">
-            <label className="block text-sm font-semibold text-[#1e1b4b] mb-1.5">
-              Category
-            </label>
-            <button
-              type="button"
-              onClick={() => setCategoryOpen((prev) => !prev)}
-              className={`w-full px-4 py-3 rounded-lg border text-sm text-left flex items-center justify-between transition-all duration-200 ${
-                errors.category
-                  ? "border-red-400 bg-red-50"
-                  : categoryOpen
-                    ? "border-[#1e1b4b] ring-2 ring-[#1e1b4b]/10 bg-white"
-                    : "border-gray-200 bg-white"
-              } ${formData.category ? "text-gray-700" : "text-gray-400"}`}
-            >
-              <span>{formData.category || "Select a category"}</span>
-              <svg
-                className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-                  categoryOpen ? "rotate-180" : ""
-                }`}
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
-
-            {/* Dropdown options */}
-            {categoryOpen && (
-              <div className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden">
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => handleCategorySelect(cat)}
-                    className={`w-full px-4 py-3 text-sm text-left transition-colors duration-150 ${
-                      formData.category === cat
-                        ? "bg-[#1e1b4b] text-white font-semibold"
-                        : "text-gray-700 hover:bg-gray-50"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            )}
-            {errors.category && (
-              <p className="mt-1 text-xs text-red-500">{errors.category}</p>
-            )}
-          </div>
-
-          {/* Message */}
-          <div>
-            <label className="block text-sm font-semibold text-[#1e1b4b] mb-1.5">
-              Message
-            </label>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              rows={5}
-              placeholder="Write your message here..."
-              className={`${inputClass("message")} resize-none`}
-            />
-            {errors.message && (
-              <p className="mt-1 text-xs text-red-500">{errors.message}</p>
-            )}
-          </div>
-
-          {/* Submit */}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full bg-[#F5A623] text-[#1e1b4b] font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-[#e09415] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 text-base"
+          <select
+            id="category"
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            className={`${inputStyles} ${
+              !formData.category ? "text-[#9AA69F]" : ""
+            }`}
           >
-            {submitting ? (
-              "Sending..."
-            ) : (
-              <>
-                {" "}
-                Send Message <Send size={18} />{" "}
-              </>
-            )}
-          </button>
-        </form>
-      </div>
-    </section>
-  );
-};
+            <option value="">Select a subject</option>
 
-export default ContactForm;
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
+
+          {errors.category && (
+            <p className="mt-1.5 text-xs text-red-600">
+              {errors.category}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="message" className={labelStyles}>
+            Message
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            rows={6}
+            placeholder="Write your message here..."
+            value={formData.message}
+            onChange={handleChange}
+            className={`${inputStyles} resize-y`}
+          />
+
+          {errors.message && (
+            <p className="mt-1.5 text-xs text-red-600">
+              {errors.message}
+            </p>
+          )}
+        </div>
+
+        {submitted && (
+          <p className="text-sm text-[#26734D]" role="status">
+            Thank you! Your message has been submitted.
+          </p>
+        )}
+
+        {submitError && (
+          <p className="text-sm text-red-600" role="alert">
+            {submitError}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#173F32] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#245744] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {submitting ? "Sending..." : "Send message"}
+          {!submitting && <Send size={15} />}
+        </button>
+      </form>
+    </div>
+  );
+}
