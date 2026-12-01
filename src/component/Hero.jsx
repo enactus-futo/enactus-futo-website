@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import Picture1 from "../assets/Enactuss.jpg";
-import Picture2 from "../assets/Enatcus.jpg";
-import Picture3 from "../assets/pics2.jpeg";
-import logo from "../assets/logo.png";
+import Picture1 from "../assets/worldcup.webp";
+import Picture2 from "../assets/Enatcus.webp";
+import Picture3 from "../assets/general.webp";
+import logo from "../assets/logo2.webp";
 
 const heroSlides = [Picture1, Picture2, Picture3];
 

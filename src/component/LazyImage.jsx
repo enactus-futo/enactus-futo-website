@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo2.webp";
 
 const LazyImage = ({ src, alt, className = "", style = {} }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -7,16 +7,15 @@ const LazyImage = ({ src, alt, className = "", style = {} }) => {
   const [error, setError] = useState(false);
   const imgRef = useRef(null);
 
-  // Intersection Observer — only loads image when it enters viewport
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.disconnect(); // stop watching once visible
+          observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "100px" } // start loading 100px before visible
+      { threshold: 0.1, rootMargin: "100px" } 
     );
 
     if (imgRef.current) observer.observe(imgRef.current);
@@ -26,7 +25,6 @@ const LazyImage = ({ src, alt, className = "", style = {} }) => {
   return (
     <div ref={imgRef} className={`relative overflow-hidden ${className}`} style={style}>
 
-      {/* Shimmer placeholder — shows while loading */}
       {!loaded && !error && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-100">
           <div className="absolute inset-0 bg-linear-to-r from-gray-100 via-gray-200 to-gray-100 animate-pulse" />
@@ -38,7 +36,6 @@ const LazyImage = ({ src, alt, className = "", style = {} }) => {
         </div>
       )}
 
-      {/* Error fallback */}
       {error && (
         <div className="absolute inset-0 bg-gray-100 flex flex-col items-center justify-center gap-2">
           <img src={logo} alt="error" className="w-10 h-10 object-contain opacity-30" />
@@ -46,7 +43,6 @@ const LazyImage = ({ src, alt, className = "", style = {} }) => {
         </div>
       )}
 
-      {/* Actual image — only loads src when visible */}
       {isVisible && (
         <img
           src={src}

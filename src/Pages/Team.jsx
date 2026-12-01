@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import Hero from "../component/Hero";
-import Picture6 from "../assets/gallery/pics6.jpeg";
+import Picture6 from "../assets/gallery/pics6.webp";
 import GallerySection from "../component/Gallery";
 import ExecutivesSection from "../component/executiveCard";
 import FacultyAdvisor from "../component/FacultyAdvisor";

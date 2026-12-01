@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { Mail } from "lucide-react";
-import Logo from "../assets/logo1.png";
+import Logo from "../assets/logo1.webp";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -10,14 +10,6 @@ const navLinks = [
   { label: "The Team", to: "/team" },
   { label: "Contact Us", to: "/contact" },
 ];
-
-// const contactInfo = [
-//   { label: "enactusfuto@facebook.com", href: "https://facebook.com/enactusfuto" },
-//   { label: "futoenactus@gmail.com", href: "mailto:futoenactus@gmail.com" },
-//   { label: "enactus.futo.org", href: "https://enactus.futo.org" },
-//   { label: "enactusfuto.linkedin.com", href: "https://linkedin.com/company/enactusfuto" },
-// ];
-
 const socials = [
   {
     icon: FaFacebook,

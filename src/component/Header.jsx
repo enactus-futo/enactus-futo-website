@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
-import Logo1 from "../assets/logo1.png";
-import Logo2 from "../assets/logo2.png";
+import Logo1 from "../assets/logo1.webp";
+import Logo2 from "../assets/logo2.webp";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Items with `children` render a dropdown. Edit the routes to match your app.

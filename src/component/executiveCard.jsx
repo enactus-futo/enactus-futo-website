@@ -1,12 +1,12 @@
 import { useState } from "react";
-import tl from "../assets/executive/tl.jpg";
+import tl from "../assets/executive/tl.webp";
 
-import smo from "../assets/executive/smo.jpg";
-import fd from "../assets/executive/fd.jpeg";
-import td from "../assets/executive/td.jpg";
-import sec from "../assets/executive/sec.jpeg";
-import hr from "../assets/executive/hr.jpg";
-import pm from "../assets/executive/pm.png";
+import smo from "../assets/executive/smo.webp";
+import fd from "../assets/executive/fd.webp";
+import td from "../assets/executive/td.webp";
+import sec from "../assets/executive/sec.webp";
+import hr from "../assets/executive/hr.webp";
+import pm from "../assets/executive/pm.webp";
 
 
 

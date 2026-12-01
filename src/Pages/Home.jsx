@@ -15,16 +15,16 @@ import Quote from "../assets/quoteIcon.png";
 
 import People from "../assets/people.png";
 import SDG from "../assets/sdg.png";
-import EcoFuel from "../assets/ecoFuel.jpeg";
-import RunAm from "../assets/runAm.png";
-import UniClear from "../assets/uniclear.jpeg";
+import EcoFuel from "../assets/ecoFuel.webp";
+import RunAm from "../assets/runAm.webp";
+import UniClear from "../assets/uniclear.webp";
 import Hero from "../component/Hero";
 import SEO from "../component/SEO.jsx";
 import LazyImage from "../component/LazyImage";
 
-import testimonials1 from "../assets/testimonial1.jpeg";
-import testimonials2 from "../assets/testimonial2.jpeg";
-import testimonials3 from "../assets/testimonial3.jpeg";
+import testimonials1 from "../assets/testimonial1.webp";
+import testimonials2 from "../assets/testimonial2.webp";
+import testimonials3 from "../assets/testimonial3.webp";
 
 const stats = [
   { target: 50, suffix: "+", label: "Active Members", icon: People },

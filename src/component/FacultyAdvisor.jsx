@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import fa from "../assets/executive/fa.jpeg";
+import fa from "../assets/executive/fa.webp";
 
 const FacultyAdvisor = () => {
   const [imgError, setImgError] = useState(false);
