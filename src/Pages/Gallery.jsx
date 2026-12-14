@@ -19,7 +19,7 @@ import Worldcup1 from "../assets/gallery/worldcup1.webp";
 import Worldcup2 from "../assets/gallery/worldcup2.webp";
 import Worldcup3 from "../assets/gallery/worldcup3.webp";
 import Worldcup4 from "../assets/gallery/worldcup14.webp";
-import Worldcup5 from "../assets/gallery/Worldcup5.webp";
+import Worldcup5 from "../assets/gallery/worldcup5.webp";
 import Event1 from "../assets/gallery/event1.webp";
 import Event2 from "../assets/gallery/event2.webp";
 
